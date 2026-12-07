@@ -1,10 +1,15 @@
+const testData = JSON.parse(
+  JSON.stringify(require("../testData/ClientAppPageObjectTestData.json")),
+);
 class CartPage {
   constructor(page) {
     this.page = page;
-    this.product = page.locator('h3:has-text("iphone 13 pro")');
     this.checkoutBtn = page.locator("text=Checkout");
   }
 
+  productByName(productName) {
+    return this.page.locator("h3").filter({ hasText: productName });
+  }
   async verifyProductAndCheckout(productName) {
     await this.checkoutBtn.click();
   }

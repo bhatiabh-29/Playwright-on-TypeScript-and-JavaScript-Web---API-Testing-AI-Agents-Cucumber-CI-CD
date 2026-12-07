@@ -1,0 +1,47 @@
+[
+  {
+    "productName": "iphone 13 pro",
+    "userDetails": {
+      "userEmail": "whoami@gmail.com",
+      "userPassword": "Test@123456"
+    },
+
+    "card": {
+      "num": "0000 0000 0000 0000",
+      "month": "05",
+      "day": "31",
+      "code": "123",
+      "name": "John Doe"
+    }
+  },
+  {
+    "productName": "ZARA COAT 3",
+    "userDetails": {
+      "userEmail": "anshika@gmail.com",
+      "userPassword": "Iamking@000"
+    },
+
+    "card": {
+      "num": "0000 0000 0000 0000",
+      "month": "06",
+      "day": "29",
+      "code": "456",
+      "name": "John John"
+    }
+  },
+  {
+    "productName": "ADIDAS ORIGINAL",
+    "userDetails": {
+      "userEmail": "websiteTesting@gmail.com",
+      "userPassword": "Test@456789"
+    },
+
+    "card": {
+      "num": "0000 0000 0000 0000",
+      "month": "03",
+      "day": "31",
+      "code": "789",
+      "name": "DOE Doe"
+    }
+  }
+]

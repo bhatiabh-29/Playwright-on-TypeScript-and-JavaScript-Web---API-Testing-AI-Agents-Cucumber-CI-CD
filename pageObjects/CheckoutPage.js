@@ -4,6 +4,7 @@ class CheckoutPage {
   constructor(page) {
     this.page = page;
     this.cvvCode = page.locator(".field.small input").first();
+    this.emailField = page.locator(".user__name [type='text']").first();
 
     this.nameOnCard = page
       .locator(".field")

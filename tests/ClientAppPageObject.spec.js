@@ -1,54 +1,44 @@
 import { test, expect } from "@playwright/test";
 import { POManager } from "../pageObjects/POManager";
+const testData = JSON.parse(
+  JSON.stringify(require("../testData/ClientAppPageObjectTestData.json")),
+);
+for (const data of testData) {
+  test(`Login with new user ${data.productName}`, async ({ page }) => {
+    const poManager = new POManager(page);
 
-test("Login with new user", async ({ page }) => {
-  const productName = "iphone 13 pro";
-  const userDetails = {
-    userEmail: "whoami@gmail.com",
-    userPassword: "Test@123456",
-  };
+    const loginPage = poManager.goToLoginPage();
+    await loginPage.goToLoginPage();
+    await loginPage.validLogin(data.userDetails);
 
-  const card = {
-    num: "0000 0000 0000 0000",
-    month: "05",
-    day: "31",
-    code: "123",
-    name: "John Doe",
-  };
-  const poManager = new POManager(page);
+    const dashboard = poManager.goToDashboardPage();
+    await dashboard.searchProduct(data.productName);
+    await dashboard.goToCart();
 
-  const loginPage = poManager.goToLoginPage();
-  await loginPage.goToLoginPage();
-  await loginPage.validLogin(userDetails);
+    const cartPage = poManager.goToCart();
+    await expect(cartPage.productByName(data.productName)).toBeVisible();
+    await cartPage.verifyProductAndCheckout(data.productName);
 
-  const dashboard = poManager.goToDashboardPage();
-  await dashboard.searchProduct(productName);
-  await dashboard.goToCart();
+    const checkoutPage = poManager.goToCheckoutPage();
+    await checkoutPage.cardDetails(data.card);
+    await expect(checkoutPage.ccNum).toHaveValue(data.card.num);
+    await expect(checkoutPage.exDate.first()).toHaveValue(data.card.month);
+    await expect(checkoutPage.exDate.last()).toHaveValue(data.card.day);
+    await expect(checkoutPage.cvvCode).toHaveValue(data.card.code);
+    await expect(checkoutPage.nameOnCard).toHaveValue(data.card.name);
+    await expect(checkoutPage.emailField).toHaveText(
+      data.userDetails.userEmail,
+    );
+    await checkoutPage.placeOrder();
 
-  const cartPage = poManager.goToCart();
-  await expect(cartPage.product).toBeVisible();
-  await expect(cartPage.product).toBeTruthy();
-  await cartPage.verifyProductAndCheckout(productName);
+    const thankyouPage = poManager.orderConfirmation();
+    await expect(thankyouPage.heading).toHaveText(/Thankyou for the order/);
+    const orderId = await thankyouPage.verifyOrderDeatils();
+    await thankyouPage.navigateToOrdersPage();
 
-  const checkoutPage = poManager.goToCheckoutPage();
-  await checkoutPage.cardDetails(card);
-  await expect(checkoutPage.ccNum).toHaveValue(card.num);
-  await expect(checkoutPage.exDate.first()).toHaveValue(card.month);
-  await expect(checkoutPage.exDate.last()).toHaveValue(card.day);
-  await expect(checkoutPage.cvvCode).toHaveValue(card.code);
-  await expect(checkoutPage.nameOnCard).toHaveValue(card.name);
-  await expect(page.locator(".user__name [type='text']").first()).toHaveText(
-    "whoami@gmail.com",
-  );
-  await checkoutPage.placeOrder();
-
-  const thankyouPage = poManager.orderConfirmation();
-  await expect(thankyouPage.heading).toHaveText(" Thankyou for the order. ");
-  const orderId = await thankyouPage.verifyOrderDeatils();
-  await thankyouPage.navigateToOrdersPage();
-
-  const orderPage = poManager.ordersPage();
-  await expect(orderPage.rowFor(orderId)).toBeVisible();
-  await orderPage.openOrder(orderId);
-  await expect(orderPage.orderIdDetails).toContainText(orderId);
-});
+    const orderPage = poManager.ordersPage();
+    await expect(orderPage.rowFor(orderId)).toBeVisible();
+    await orderPage.openOrder(orderId);
+    await expect(orderPage.orderIdDetails).toContainText(orderId);
+  });
+}
