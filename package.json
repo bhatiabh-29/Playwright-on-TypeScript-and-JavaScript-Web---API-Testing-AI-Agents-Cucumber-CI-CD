@@ -7,11 +7,19 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "npx playwright test tests/WenapiPart1.spec.js"
+    "test": "npx playwright test tests/WenapiPart1.spec.js",
+    "ui": "npx playwright test --grep @ui",
+    "api": "npx playwright test --grep @api",
+    "regression": "npx playwright test",
+    "SafariConfig" : "npx playwright test --config playwright.config1.js"
+
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
-    "@types/node": "^26.5.0"
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.5.0",
+    "allure": "^3.33.0",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0"
   },
   "dependencies": {
     "dotenv": "^18.0.9"

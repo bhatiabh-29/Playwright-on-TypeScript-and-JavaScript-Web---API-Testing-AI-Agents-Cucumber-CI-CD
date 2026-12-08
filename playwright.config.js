@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from "@playwright/test";
 
 /**
  * Read environment variables from file.
@@ -13,38 +13,32 @@ import { defineConfig, devices } from '@playwright/test';
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
-  testDir: './tests',
+  testDir: "./tests",
   //!maximum time one test can run for
   timeout: 100 * 1000,
   //!assertions timeout
-  expect:{
-    timeout: 10000
+  expect: {
+    timeout: 10000,
   },
-  
-
+  workers: 10,
 
   //* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+
+  reporter: [["line"], ["allure-playwright"], ["html"]],
   //* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     //* Base URL to use in actions like `await page.goto('')`. */
     //! baseURL: 'http://localhost:3000',
-    browserName: 'chromium',
-    headless: false,
+    browserName: "chromium",
+    headless: true,
     //! Actions timeout
     actionTimeout: 10 * 1000,
     navigationTimeout: 30 * 1000,
 
     //* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'retain-on-failure',
+    trace: "retain-on-failure",
 
     //* collect screenshot shots for every action that it performed *//
-    screenshot: 'on',
-
-    
-
-
+    screenshot: "on",
   },
-
 });
-
